@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Watchlist – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Your watchlist</h1>
+          <p class="card-subtitle">Statuses from <code>watchlist</code> table.</p>
+        </div>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:1rem;">
+        <span class="chip">All</span>
+        <span class="chip">TO_WATCH</span>
+        <span class="chip">WATCHING</span>
+        <span class="chip">COMPLETED</span>
+      </div>
+
+      <div class="movie-grid">
+        <div id="watchlistMessage" style="display:none;"></div>
+        <div class="movie-grid" id="watchlistContainer">
+          <!-- Watchlist items will be injected here via JS -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  function renderWatchlistItem(item) {
+    // item: { movie_id, status, updated_at, title, synopsis, release_year, poster_url }
+    const article = document.createElement("article");
+    article.className = "movie-card";
+
+    const img = document.createElement("img");
+    img.className = "movie-poster";
+    img.alt = item.title;
+    img.src = item.poster_url || "assets/img/it.jpeg";
+
+    const body = document.createElement("div");
+    body.className = "movie-body";
+
+    const title = document.createElement("h3");
+    title.className = "movie-title";
+    title.textContent = item.title;
+
+    const meta = document.createElement("div");
+    meta.className = "movie-meta";
+
+    const statusBadge = document.createElement("span");
+    statusBadge.className = "badge";
+    statusBadge.textContent = item.status;
+
+    const yearSpan = document.createElement("span");
+    yearSpan.textContent = item.release_year ? `Year: ${item.release_year}` : "";
+
+    meta.appendChild(statusBadge);
+    meta.appendChild(yearSpan);
+
+    const btnRow = document.createElement("div");
+    btnRow.style.marginTop = "0.5rem";
+    btnRow.style.display = "flex";
+    btnRow.style.justifyContent = "space-between";
+    btnRow.style.gap = "0.5rem";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.className = "btn-outline";
+    removeBtn.style.fontSize = "0.8rem";
+
+    removeBtn.addEventListener("click", async () => {
+      if (!confirm(`Remove "${item.title}" from watchlist?`)) return;
+      try {
+        await authFetch(`/user/watchlist/${item.movie_id}`, {
+          method: "DELETE"
+        });
+        article.remove();
+        showMessage("watchlistMessage", "Removed from watchlist.", "success");
+      } catch (err) {
+        showMessage("watchlistMessage", err.message, "error");
+      }
+    });
+
+    btnRow.appendChild(removeBtn);
+
+    body.appendChild(title);
+    body.appendChild(meta);
+    body.appendChild(btnRow);
+
+    article.appendChild(img);
+    article.appendChild(body);
+
+    return article;
+  }
+
+  async function loadWatchlist() {
+    const container = document.getElementById("watchlistContainer");
+    container.innerHTML = "";
+
+    try {
+      const data = await authFetch("/user/watchlist", { method: "GET" });
+      const list = data.watchlist || [];
+
+      if (list.length === 0) {
+        container.innerHTML = "<p style='color:#cbd5f5;'>Your watchlist is empty.</p>";
+        return;
+      }
+
+      list.forEach(item => {
+        container.appendChild(renderWatchlistItem(item));
+      });
+    } catch (err) {
+      showMessage("watchlistMessage", err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!requireAuth(true)) return;
+    loadWatchlist();
+  });
+</script>
+</body>
+</html>

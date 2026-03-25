@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Messages – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Messages</h1>
+          <p class="card-subtitle">From <code>messages</code> table.</p>
+        </div>
+      </div>
+
+      <div class="message-list">
+        <div class="message-item">
+          <div class="post-header">
+            <span class="post-author">You → Ali Khan</span>
+            <span class="post-meta">“Hey, want to watch Inception together?”</span>
+          </div>
+        </div>
+        <div class="message-item">
+          <div class="post-header">
+            <span class="post-author">Ali Khan → You</span>
+            <span class="post-meta">“Sure, sounds great!”</span>
+          </div>
+        </div>
+        <div class="message-item">
+          <div class="post-header">
+            <span class="post-author">Sara Malik → John Doe</span>
+            <span class="post-meta">“Did you finish Joker?”</span>
+          </div>
+        </div>
+      </div>
+
+      <form style="margin-top:1.5rem;">
+        <div class="form-group">
+          <label for="to">To</label>
+          <select id="to">
+            <option>Ali Khan</option>
+            <option>John Doe</option>
+            <option>Sara Malik</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="3" placeholder="Type your message…"></textarea>
+        </div>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+</div>
+</body>
+</html>

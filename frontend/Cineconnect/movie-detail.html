@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inception – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="active">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="messages.html" class="btn-outline">Messages</a>
+        <a href="notifications.html" class="btn-outline">Notifications</a>
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="grid-template-columns: 1fr 1.4fr;">
+      <div class="movie-card" style="max-width: 260px;">
+        <img src="https://img.com/inception.jpg" class="movie-poster" alt="Inception">
+        <div class="movie-body">
+          <h3 class="movie-title">Inception</h3>
+          <div class="movie-meta">
+            <span>2010</span>
+            <span class="badge">Sci-Fi, Thriller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">Inception</h1>
+            <p class="card-subtitle">A thief enters dreams to steal secrets.</p>
+          </div>
+          <button class="btn-outline">+ Add to watchlist</button>
+        </div>
+        <p style="font-size:0.9rem; color:#e5e7eb; margin-bottom:0.8rem;">
+          Dom Cobb is a thief with the rare ability to enter people's dreams and
+          steal their secrets from their subconscious. His skill has made him a
+          hot commodity in the world of corporate espionage, but it has also cost
+          him everything he loves.
+        </p>
+        <div class="pill-row">
+          <span class="chip">Average rating: 9.0 / 10</span>
+          <span class="chip">Your status: COMPLETED</span>
+          <span class="chip">Your rating: 9</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display:grid; grid-template-columns: 1.2fr 1.5fr; gap:1.5rem;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Reviews</h2>
+            <p class="card-subtitle">From <code>reviews</code> table</p>
+          </div>
+          <button class="btn-outline">Write review</button>
+        </div>
+        <div class="feed">
+          <article class="post">
+            <div class="post-header">
+              <div>
+                <div class="post-author">Fahad Raza</div>
+                <div class="post-meta">Rating: 9 / 10</div>
+              </div>
+            </div>
+            <p class="post-content">Mind blowing concept!</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Discussion</h2>
+            <p class="card-subtitle">From <code>posts</code> and <code>comments</code></p>
+          </div>
+          <button class="btn-outline">New post</button>
+        </div>
+        <div class="feed">
+          <article class="post">
+            <div class="post-header">
+              <div>
+                <div class="post-author">Fahad Raza</div>
+                <div class="post-meta">Post: “Inception ending still confuses me.”</div>
+              </div>
+              <span class="badge">3 likes</span>
+            </div>
+            <div class="post-actions">
+              <span>Like</span>
+              <span>Comment</span>
+            </div>
+            <div class="comment">
+              <strong>Ali Khan:</strong>
+              <span>Same! Did he wake up or not?</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+</div>
+</body>
+</html>

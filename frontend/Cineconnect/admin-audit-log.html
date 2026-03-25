@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Audit Log</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html" class="active">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="card" style="margin-top: 1.5rem;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Movies Analytics</h2>
+      <p class="card-subtitle">Powered by DB view_movie_ratings_summary</p>
+    </div>
+  </div>
+
+  <div id="analyticsMessage" style="display:none;"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Movie</th>
+        <th>Year</th>
+        <th>Total Reviews</th>
+        <th>Avg Rating</th>
+        <th>Watchlisted By</th>
+      </tr>
+    </thead>
+    <tbody id="analyticsTableBody">
+      <!-- Filled by JS -->
+    </tbody>
+  </table>
+</section>
+
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Audit Log</h1>
+          <p class="card-subtitle">History of admin actions performed in the system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Log ID</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>Target Table</th>
+            <th>Target ID</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="auditTableBody">
+          <!-- Rows will be injected via JS -->
+        </tbody>
+
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect – Admin
+  </footer>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  function renderAuditRow(entry, index) {
+    const tr = document.createElement("tr");
+    const cells = [
+      index + 1,
+      entry.admin_name || entry.admin_email || "Unknown",
+      entry.action,
+      entry.target_table || "-",
+      entry.target_id != null ? entry.target_id : "-",
+      entry.created_at
+    ];
+    cells.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  async function loadAuditLog() {
+    const tbody = document.getElementById("auditTableBody");
+    tbody.innerHTML = "";
+
+    try {
+      const data = await authFetch("/admin/audit-log", { method: "GET" });
+      const log = data.audit_log || [];
+
+      if (log.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.textContent = "No audit records found.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      log.forEach((entry, idx) => {
+        tbody.appendChild(renderAuditRow(entry, idx));
+      });
+
+    } catch (err) {
+      alert("Failed to load audit log: " + err.message);
+    }
+  }
+
+  // ---- NEW: analytics from view_movie_ratings_summary ----
+  function renderAnalyticsRow(entry, index) {
+    const tr = document.createElement("tr");
+    const cells = [
+      index + 1,
+      entry.title,
+      entry.release_year || "-",
+      entry.total_reviews,
+      entry.avg_rating != null ? entry.avg_rating.toFixed(2) : "-",
+      entry.total_watchlisted
+    ];
+    cells.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  async function loadMovieAnalytics() {
+    const tbody = document.getElementById("analyticsTableBody");
+    const msg = document.getElementById("analyticsMessage");
+    tbody.innerHTML = "";
+    if (msg) msg.style.display = "none";
+
+    try {
+      const data = await authFetch("/admin/movies/analytics", { method: "GET" });
+      const summary = data.summary || [];
+
+      if (summary.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.textContent = "No movie analytics data found.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      summary.forEach((entry, idx) => {
+        tbody.appendChild(renderAnalyticsRow(entry, idx));
+      });
+
+    } catch (err) {
+      showMessage("analyticsMessage", err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!requireAuth(true)) return;
+    if (!requireAdmin()) return;
+
+    loadAuditLog();
+    loadMovieAnalytics();     // <--- use the DB view here
+  });
+</script>
+
+</body>
+</html>

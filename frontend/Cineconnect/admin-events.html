@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Events</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html" class="active">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Event Management</h1>
+          <p class="card-subtitle">Manage movie watch parties and participants.</p>
+        </div>
+        <button class="btn-outline">Create Event</button>
+      </div>
+    </section>
+
+    <!-- EVENTS TABLE -->
+    <section class="table-card">
+      <table>
+        <thead>
+        <tr>
+          <th>Event ID</th>
+          <th>Title</th>
+          <th>Movie</th>
+          <th>Host</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Capacity</th>
+          <th>Participants</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr>
+          <td>1</td>
+          <td>Inception Watch Party</td>
+          <td>Inception</td>
+          <td>Fahad Raza</td>
+          <td>2025-01-20 19:00</td>
+          <td>2025-01-20 22:00</td>
+          <td>20</td>
+          <td>Ali Khan, Sara Malik</td>
+          <td><button class="btn-outline">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Endgame Reunion</td>
+          <td>Avengers: Endgame</td>
+          <td>Ali Khan</td>
+          <td>2025-01-25 18:00</td>
+          <td>2025-01-25 21:00</td>
+          <td>30</td>
+          <td>Fahad Raza, John Doe</td>
+          <td><button class="btn-outline">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td>Titanic Emotional Night</td>
+          <td>Titanic</td>
+          <td>Sara Malik</td>
+          <td>2025-02-05 20:00</td>
+          <td>2025-02-05 23:00</td>
+          <td>15</td>
+          <td>Fahad Raza, Ali Khan</td>
+          <td><button class="btn-outline">Edit</button></td>
+        </tr>
+        </tbody>
+
+      </table>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 CineConnect – Admin
+  </footer>
+
+</div>
+
+</body>
+</html>

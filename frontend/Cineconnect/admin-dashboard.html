@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html" class="active">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="hero-title" style="font-size:1.8rem; margin-bottom:1.5rem;">
+      Admin Console
+    </h1>
+
+    <section style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem;">
+      <a href="admin-users.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Users</h2>
+        </div>
+        <p class="card-subtitle">Manage user accounts and roles.</p>
+      </a>
+
+      <a href="admin-movies.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Movies & genres</h2>
+        </div>
+        <p class="card-subtitle">CRUD for movies and genres.</p>
+      </a>
+
+      <a href="admin-events.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Events</h2>
+        </div>
+        <p class="card-subtitle">Oversee watch parties.</p>
+      </a>
+
+      <a href="admin-moderation.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Posts & comments</h2>
+        </div>
+        <p class="card-subtitle">Moderate community content.</p>
+      </a>
+
+      <a href="admin-restricted-words.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Restricted words</h2>
+        </div>
+        <p class="card-subtitle">Content filters.</p>
+      </a>
+
+      <a href="admin-audit-log.html" class="card" style="text-decoration:none; color:inherit;">
+        <div class="card-header">
+          <h2 class="card-title">Audit log</h2>
+        </div>
+        <p class="card-subtitle">Security and admin trail.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect – Admin.
+  </footer>
+</div>
+</body>
+</html>

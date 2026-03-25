@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Moderation</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html" class="active">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Content Moderation</h1>
+          <p class="card-subtitle">Manage posts, comments, and reported content.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTS TABLE -->
+    <section class="table-card" style="margin-bottom:1.5rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Post ID</th>
+            <th>Movie</th>
+            <th>Author</th>
+            <th>Content</th>
+            <th>Likes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Inception</td>
+            <td>Fahad Raza</td>
+            <td>Inception ending still confuses me.</td>
+            <td>1</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Interstellar</td>
+            <td>Ali Khan</td>
+            <td>Interstellar soundtrack is incredible!</td>
+            <td>1</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Joker</td>
+            <td>Sara Malik</td>
+            <td>Joker is a masterpiece.</td>
+            <td>1</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- COMMENTS TABLE -->
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Comment ID</th>
+            <th>Post</th>
+            <th>Author</th>
+            <th>Content</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>#1 (Inception)</td>
+            <td>Ali Khan</td>
+            <td>Same! Did he wake up or not?</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>#2 (Interstellar)</td>
+            <td>Fahad Raza</td>
+            <td>Hans Zimmer is a legend.</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>#3 (Joker)</td>
+            <td>John Doe</td>
+            <td>Joaquin Phoenix nailed it.</td>
+            <td><button class="btn-outline">Delete</button></td>
+          </tr>
+        </tbody>
+
+      </table>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 CineConnect – Admin
+  </footer>
+
+</div>
+
+</body>
+</html>

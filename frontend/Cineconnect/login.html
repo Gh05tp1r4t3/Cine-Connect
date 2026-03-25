@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Login</a>
+        <a href="register.html" class="btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card form-card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Welcome back</h1>
+          <p class="card-subtitle">Sign in to your CineConnect account.</p>
+        </div>
+      </div>
+      <form>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+          Login
+        </button>
+      <div id="loginMessage" style="display:none;"></div>
+
+      </form>
+      <div class="form-footer">
+        <span>New here? <a href="register.html">Create an account</a></span>
+        <span>Static only – no backend</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!email || !password) {
+        showMessage("loginMessage", "Email and password are required.", "error");
+        return;
+      }
+
+      try {
+        const data = await authFetch("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password })
+        });
+
+        saveAuth(data.token, data.user);
+        showMessage("loginMessage", "Login successful. Redirecting...", "success");
+
+        setTimeout(() => {
+          if (data.user.role === "ADMIN") {
+            window.location.href = "admin-dashboard.html";
+          } else {
+            window.location.href = "user-dashboard.html";
+          }
+        }, 800);
+      } catch (err) {
+        showMessage("loginMessage", err.message, "error");
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notifications – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Notifications</h1>
+          <p class="card-subtitle">From <code>notifications</code> table.</p>
+        </div>
+        <button class="btn-outline">Mark all as seen</button>
+      </div>
+
+      <div class="notification-list">
+        <div class="notification-item unseen">
+          <div>
+            <strong>Friend request</strong>
+            <div class="post-meta">Ali Khan sent you a friend request.</div>
+          </div>
+          <span class="post-meta">Just now</span>
+        </div>
+
+        <div class="notification-item unseen">
+          <div>
+            <strong>Like</strong>
+            <div class="post-meta">Sara Malik liked your post on Inception.</div>
+          </div>
+          <span class="post-meta">5 min ago</span>
+        </div>
+
+        <div class="notification-item">
+          <div>
+            <strong>Comment</strong>
+            <div class="post-meta">John Doe commented on your Joker post.</div>
+          </div>
+          <span class="post-meta">1 day ago</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+</div>
+</body>
+</html>

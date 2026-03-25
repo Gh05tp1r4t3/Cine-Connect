@@ -1,0 +1,528 @@
+/* ===============================
+   GLOBAL RESET / BASE
+   =============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: #141414;              /* Netflix dark */
+    color: #e5e5e5;
+}
+
+/* Scrollbar (optional) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #141414;
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ===============================
+   APP SHELL / LAYOUT
+   =============================== */
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at top, #202020 0, #141414 45%, #000 100%);
+}
+
+main {
+    flex: 1;
+    padding: 6rem 4vw 3rem;           /* extra top padding due to fixed navbar */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===============================
+   NAVBAR (Netflix-style)
+   =============================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.7), transparent);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.nav-logo {
+    width: 1.9rem;
+    height: 2.3rem;
+    background: linear-gradient(180deg, #e50914, #b20710);
+    border-radius: 0.2rem;
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+    position: relative;
+}
+.nav-logo::before {
+    content: "";
+    position: absolute;
+    inset: 0.25rem 0.45rem;
+    border-left: 0.22rem solid #ffffff;
+    transform: skewX(-12deg);
+}
+.nav-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-links a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    position: relative;
+}
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    width: 0;
+    height: 2px;
+    background: #e50914;
+    transition: width 0.18s ease-out;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+.nav-links .nav-link-active {
+    color: #ffffff;
+    font-weight: 600;
+}
+.nav-links .nav-link-active::after {
+    width: 100%;
+}
+
+/* User avatar / profile chip if used */
+.nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* ===============================
+   HERO / TITLES
+   =============================== */
+
+.hero-title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.9rem;
+}
+.hero-highlight {
+    color: #e50914;
+}
+
+.hero-subtitle {
+    font-size: 0.95rem;
+    color: #b3b3b3;
+    margin-bottom: 1.5rem;
+}
+
+/* Main hero grid */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+
+.btn, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.55rem 1.35rem;
+    transition: background 0.17s ease-out, color 0.17s ease-out, transform 0.08s ease-out, box-shadow 0.12s ease-out, border-color 0.17s ease-out;
+}
+
+.btn {
+    background: #e50914;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(229, 9, 20, 0.55);
+}
+.btn:hover {
+    background: #f40612;
+    transform: translateY(-1px);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.75);
+}
+.btn:active {
+    transform: translateY(0px) scale(0.98);
+    box-shadow: 0 0 12px rgba(229, 9, 20, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #e50914;
+    color: #e5e5e5;
+}
+.btn-outline:hover {
+    background: #e50914;
+    color: #ffffff;
+}
+.btn-sm {
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+}
+
+/* ===============================
+   CARDS & METRICS
+   =============================== */
+
+.card {
+    background: radial-gradient(circle at top left, rgba(229, 9, 20, 0.12), #181818 55%);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.2rem;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.9rem;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.card-subtitle {
+    font-size: 0.8rem;
+    color: #b3b3b3;
+}
+
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+}
+
+.metric {
+    background: #181818;
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.metric-label {
+    font-size: 0.75rem;
+    color: #b3b3b3;
+}
+.metric-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* ===============================
+   CHIPS / BADGES / PILLS
+   =============================== */
+
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e5e5e5;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    background: rgba(229, 9, 20, 0.2);
+    color: #ff6b81;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ===============================
+   MOVIE GRIDS & CARDS (Netflix rows)
+   =============================== */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.movie-card {
+    background: transparent;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transform: translateY(0px);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+.movie-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-body {
+    padding: 0.5rem 0.4rem 0.7rem;
+    background: linear-gradient(to top, #141414 60%, rgba(20,20,20,0.7));
+}
+
+.movie-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.movie-meta {
+    font-size: 0.78rem;
+    color: #b3b3b3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===============================
+   FORMS (Netflix account style)
+   =============================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: #e5e5e5;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #141414;
+    border-radius: 0.35rem;
+    border: 1px solid #333;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
+    color: #e5e5e5;
+    outline: none;
+    transition: border-color 0.14s ease-out, box-shadow 0.14s ease-out, background 0.14s ease-out;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 1px rgba(229, 9, 20, 0.5);
+    background: #181818;
+}
+
+.form-helper {
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+/* message area (used by JS) */
+#loginMessage,
+#registerMessage,
+#dashboardMessage,
+#watchlistMessage {
+    margin-bottom: 0.75rem;
+}
+
+/* ===============================
+   TABLES (admin pages)
+   =============================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+thead {
+    background: #181818;
+}
+
+th, td {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+}
+
+th {
+    color: #b3b3b3;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+}
+
+tbody tr:nth-child(even) {
+    background: #171717;
+}
+tbody tr:nth-child(odd) {
+    background: #141414;
+}
+tbody tr:hover {
+    background: #1f1f1f;
+}
+
+/* ===============================
+   POSTS / FEED (if used)
+   =============================== */
+
+.post {
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.7rem;
+    background: #181818;
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 0.6rem;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.post-meta {
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+.post-content {
+    font-size: 0.9rem;
+    color: #e5e5e5;
+    margin-bottom: 0.5rem;
+}
+
+/* ===============================
+   FOOTER
+   =============================== */
+
+footer {
+    padding: 1.5rem 4vw 1.8rem;
+    font-size: 0.8rem;
+    color: #8d8d8d;
+    text-align: center;
+    background: linear-gradient(to top, #000 0, transparent 60%);
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .navbar-inner {
+        padding-inline: 1rem;
+    }
+
+    main {
+        padding-inline: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        display: none; /* keep simple: no burger menu implemented */
+    }
+
+    main {
+        padding-top: 5.5rem;
+        padding-inline: 0.9rem;
+    }
+
+    .movie-poster {
+        height: 210px;
+    }
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Navbar (logged-in flavour) -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="messages.html" class="btn-outline">Messages</a>
+        <a href="notifications.html" class="btn-outline">Notifications</a>
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="margin-top: 1.5rem;">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Quick Review</h2>
+        <p class="card-subtitle">Submit or update your rating for a movie</p>
+      </div>
+    </div>
+
+    <div id="reviewMessage" style="display:none;"></div>
+
+    <form id="reviewForm">
+      <div class="form-group">
+        <label for="reviewMovieId">Movie ID</label>
+        <input id="reviewMovieId" type="number" min="1" placeholder="e.g. 1 for Inception">
+        <div class="form-helper">Use a valid movie_id from your database.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="reviewRating">Rating (1–10)</label>
+        <input id="reviewRating" type="number" min="1" max="10" placeholder="e.g. 9">
+      </div>
+
+      <div class="form-group">
+        <label for="reviewText">Review (optional)</label>
+        <textarea id="reviewText" rows="3" placeholder="Share your thoughts..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">
+        Save Review
+      </button>
+    </form>
+  </div>
+</section>
+
+    <h1 class="hero-title" style="font-size: 1.8rem; margin-bottom: 1.5rem;">
+      Welcome, <span class="hero-highlight" id="userNameDisplay">Fahad Raza</span>
+    </h1>
+
+    <section class="hero" style="grid-template-columns: 2fr 1.2fr;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Profile overview</h2>
+            <p class="card-subtitle">User role: <span id="userRoleDisplay">USER</span></p>
+          <a href="friends.html" class="btn-outline">View friends</a>
+        </div>
+        <div class="pill-row" style="margin-bottom: 0.75rem;">
+          <span class="chip" id="userEmailChip">Email: fahad@example.com</span>
+          <span class="chip" id="userMemberSinceChip">Member since: 2025-01-01</span>
+        </div>
+        <div id="dashboardMessage" style="display:none;"></div>
+        <div>
+          <p style="font-size: 0.9rem; color: #cbd5f5; margin-bottom: 0.5rem;">
+            Favourite genres
+          </p>
+          <div class="pill-row">
+            <span class="chip">Sci-Fi</span>
+            <span class="chip">Thriller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Stats</h2>
+            <p class="card-subtitle">Pulled from sample records</p>
+          </div>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-label">Movies completed</span>
+            <span class="metric-value">2</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Reviews written</span>
+            <span class="metric-value">2</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Friends</span>
+            <span class="metric-value">1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; grid-template-columns: 1.6fr 1.4fr; gap: 1.5rem;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Watchlist</h2>
+            <p class="card-subtitle">Quick view from <code>watchlist</code> table</p>
+          </div>
+          <a href="watchlist.html" class="btn-outline">Manage</a>
+        </div>
+        <div class="movie-grid">
+          <article class="movie-card">
+            <img src="assets/img/inception.jpeg" class="movie-poster" alt="Inception">
+            <div class="movie-body">
+              <h3 class="movie-title">Inception</h3>
+              <div class="movie-meta">
+                <span>COMPLETED</span>
+                <span class="badge">Your rating: 9</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <img src="assets/img/interstellar.jpeg" class="movie-poster" alt="Interstellar">
+            <div class="movie-body">
+              <h3 class="movie-title">Interstellar</h3>
+              <div class="movie-meta">
+                <span>WATCHING</span>
+                <span class="badge">No review yet</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <img src="assets/img/dark-knight.jpeg" class="movie-poster" alt="The Dark Knight">
+            <div class="movie-body">
+              <h3 class="movie-title">The Dark Knight</h3>
+              <div class="movie-meta">
+                <span>TO_WATCH</span>
+                <span class="badge">Queued</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recent activity</h2>
+            <p class="card-subtitle">Posts, reviews, and events</p>
+          </div>
+        </div>
+        <div class="feed">
+          <article class="post">
+            <div class="post-header">
+              <div>
+                <div class="post-author">You reviewed Inception</div>
+                <div class="post-meta">Rating: 9 • 2 days ago</div>
+              </div>
+            </div>
+            <p class="post-content">“Mind blowing concept!”</p>
+          </article>
+
+          <article class="post">
+            <div class="post-header">
+              <div>
+                <div class="post-author">You created a post</div>
+                <div class="post-meta">Movie: Inception</div>
+              </div>
+            </div>
+            <p class="post-content">Inception ending still confuses me.</p>
+          </article>
+
+          <article class="post">
+            <div class="post-header">
+              <div>
+                <div class="post-author">You joined an event</div>
+                <div class="post-meta">Inception Watch Party – 2025-01-20</div>
+              </div>
+            </div>
+            <p class="post-content">Status: Confirmed participant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (!requireAuth(true)) return;
+
+    // ---- load profile as before ----
+    try {
+      const data = await authFetch("/user/profile", { method: "GET" });
+      const profile = data.profile;
+
+      const nameSpan = document.getElementById("userNameDisplay");
+      const roleSpan = document.getElementById("userRoleDisplay");
+      const emailChip = document.getElementById("userEmailChip");
+      const memberSinceChip = document.getElementById("userMemberSinceChip");
+
+      if (nameSpan) nameSpan.textContent = profile.full_name;
+      if (roleSpan) roleSpan.textContent = profile.role;
+      if (emailChip) emailChip.textContent = "Email: " + profile.email;
+      if (memberSinceChip && profile.created_at) {
+        const dateOnly = profile.created_at.split("T")[0] || profile.created_at;
+        memberSinceChip.textContent = "Member since: " + dateOnly;
+      }
+
+    } catch (err) {
+      showMessage("dashboardMessage", err.message, "error");
+    }
+
+    // ---- Quick Review form using stored procedure ----
+    const reviewForm = document.getElementById("reviewForm");
+    const movieIdInput = document.getElementById("reviewMovieId");
+    const ratingInput = document.getElementById("reviewRating");
+    const textInput = document.getElementById("reviewText");
+
+    if (reviewForm) {
+      reviewForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const movie_id = Number(movieIdInput.value);
+        const rating = Number(ratingInput.value);
+        const review_text = textInput.value.trim();
+
+        if (!movie_id || !rating) {
+          showMessage("reviewMessage", "Movie ID and rating are required.", "error");
+          return;
+        }
+
+        try {
+          const resp = await authFetch("/user/reviews", {
+            method: "POST",
+            body: JSON.stringify({ movie_id, rating, review_text })
+          });
+
+          showMessage("reviewMessage", resp.message || "Review saved.", "success");
+        } catch (err) {
+          showMessage("reviewMessage", err.message, "error");
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

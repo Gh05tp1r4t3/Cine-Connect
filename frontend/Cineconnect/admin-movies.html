@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Movies</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html" class="active">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div id="adminMoviesMessage" style="display:none; max-width: 960px; margin: 0 auto 1rem auto;"></div>
+
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Movies & genres</h1>
+          <p class="card-subtitle">From <code>movies</code> and <code>genres</code>.</p>
+        </div>
+        <button class="btn-outline" id="addMovieBtn">Add movie</button>
+
+      </div>
+    </section>
+
+    <section class="table-card" style="margin-bottom:1.5rem;">
+      <table>
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Release year</th>
+          <th>Genres</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="moviesTableBody">
+          <!-- Movies will be loaded dynamically -->
+        </tbody>
+
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Genres</h2>
+        </div>
+        <button class="btn-outline">Add genre</button>
+      </div>
+      <div class="pill-row">
+        <span class="chip">Action</span>
+        <span class="chip">Adventure</span>
+        <span class="chip">Comedy</span>
+        <span class="chip">Drama</span>
+        <span class="chip">Horror</span>
+        <span class="chip">Sci-Fi</span>
+        <span class="chip">Romance</span>
+        <span class="chip">Thriller</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CineConnect – Admin.
+  </footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  let adminMovies = [];
+
+  function renderMoviesTable() {
+    const tbody = document.getElementById("moviesTableBody");
+    tbody.innerHTML = "";
+
+    if (!adminMovies || adminMovies.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.textContent = "No movies found in database.";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+
+    adminMovies.forEach((movie) => {
+      const tr = document.createElement("tr");
+
+      const tdId = document.createElement("td");
+      tdId.textContent = movie.movie_id;
+
+      const tdTitle = document.createElement("td");
+      tdTitle.textContent = movie.title;
+
+      const tdYear = document.createElement("td");
+      tdYear.textContent = movie.release_year || "-";
+
+      const tdGenres = document.createElement("td");
+      // For simplicity, we are not joining genres table - just placeholder text
+      tdGenres.textContent = "N/A"; // Could be extended later
+
+      const tdActions = document.createElement("td");
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "btn-outline";
+      editBtn.textContent = "Edit";
+      editBtn.style.marginRight = "0.5rem";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "btn-outline";
+      deleteBtn.textContent = "Delete";
+
+      editBtn.addEventListener("click", () => {
+        handleEditMovie(movie);
+      });
+
+      deleteBtn.addEventListener("click", () => {
+        handleDeleteMovie(movie);
+      });
+
+      tdActions.appendChild(editBtn);
+      tdActions.appendChild(deleteBtn);
+
+      tr.appendChild(tdId);
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdYear);
+      tr.appendChild(tdGenres);
+      tr.appendChild(tdActions);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function loadMovies() {
+    try {
+      const data = await authFetch("/admin/movies", { method: "GET" });
+      adminMovies = data.movies || [];
+      renderMoviesTable();
+    } catch (err) {
+      showMessage("adminMoviesMessage", err.message, "error");
+    }
+  }
+
+  async function handleAddMovie() {
+    const title = prompt("Enter movie title:");
+    if (!title || title.trim() === "") {
+      return;
+    }
+
+    const releaseYearStr = prompt("Enter release year (optional):", "");
+    const release_year = releaseYearStr ? parseInt(releaseYearStr, 10) : null;
+
+    const synopsis = prompt("Enter short synopsis (optional):", "") || "";
+    const poster_url = prompt("Enter poster URL (optional):", "") || "";
+
+    try {
+      await authFetch("/admin/movies", {
+        method: "POST",
+        body: JSON.stringify({
+          title: title.trim(),
+          synopsis,
+          release_year: release_year || null,
+          poster_url
+        })
+      });
+
+      showMessage("adminMoviesMessage", "Movie added successfully.", "success");
+      await loadMovies();
+    } catch (err) {
+      showMessage("adminMoviesMessage", err.message, "error");
+    }
+  }
+
+  async function handleEditMovie(movie) {
+    const newTitle = prompt("Edit title:", movie.title);
+    if (!newTitle || newTitle.trim() === "") return;
+
+    const newYearStr = prompt("Edit release year (optional):", movie.release_year || "");
+    const newYear = newYearStr ? parseInt(newYearStr, 10) : null;
+
+    const newSynopsis = prompt("Edit synopsis (optional):", movie.synopsis || "") || "";
+    const newPoster = prompt("Edit poster URL (optional):", movie.poster_url || "") || "";
+
+    try {
+      await authFetch(`/admin/movies/${movie.movie_id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          title: newTitle.trim(),
+          synopsis: newSynopsis,
+          release_year: newYear || null,
+          poster_url: newPoster
+        })
+      });
+
+      showMessage("adminMoviesMessage", "Movie updated successfully.", "success");
+      await loadMovies();
+    } catch (err) {
+      showMessage("adminMoviesMessage", err.message, "error");
+    }
+  }
+
+  async function handleDeleteMovie(movie) {
+    const confirmed = confirm(`Delete movie "${movie.title}" (ID ${movie.movie_id})?`);
+    if (!confirmed) return;
+
+    try {
+      await authFetch(`/admin/movies/${movie.movie_id}`, {
+        method: "DELETE"
+      });
+
+      showMessage("adminMoviesMessage", "Movie deleted successfully.", "success");
+      await loadMovies();
+    } catch (err) {
+      showMessage("adminMoviesMessage", err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!requireAuth(true)) return;
+    if (!requireAdmin()) return;
+
+    const addBtn = document.getElementById("addMovieBtn");
+    if (addBtn) {
+      addBtn.addEventListener("click", handleAddMovie);
+    }
+
+    loadMovies();
+  });
+</script>
+</body>
+</html>

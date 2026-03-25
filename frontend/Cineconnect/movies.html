@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movies – CineConnect</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo"></div>
+        <div class="nav-title">CineConnect</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="active">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="admin-dashboard.html">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="messages.html" class="btn-outline">Messages</a>
+        <a href="notifications.html" class="btn-outline">Notifications</a>
+        <a href="login.html" class="btn" id="logoutBtn">Logout</a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Browse movies</h1>
+          <p class="card-subtitle">Static list from <code>movies</code> and <code>genres</code>.</p>
+        </div>
+        <form style="display:flex; gap:0.5rem;">
+          <input type="text" placeholder="Search by title…">
+          <select>
+            <option>All genres</option>
+            <option>Action</option>
+            <option>Adventure</option>
+            <option>Comedy</option>
+            <option>Drama</option>
+            <option>Horror</option>
+            <option>Sci-Fi</option>
+            <option>Romance</option>
+            <option>Thriller</option>
+          </select>
+        </form>
+      </div>
+    </section>
+
+    <section class="movie-grid">
+
+      <!-- Inception -->
+      <article class="movie-card">
+        <img src="assets/img/inception.jpeg" class="movie-poster" alt="Inception">
+        <div class="movie-body">
+          <h3 class="movie-title">
+            <a href="movie-detail.html" style="color: inherit; text-decoration: none;">Inception</a>
+          </h3>
+          <div class="movie-meta">
+            <span>2010</span>
+            <span class="badge">Sci-Fi, Thriller</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interstellar -->
+      <article class="movie-card">
+        <img src="assets/img/interstellar.jpeg" class="movie-poster" alt="Interstellar">
+        <div class="movie-body">
+          <h3 class="movie-title">Interstellar</h3>
+          <div class="movie-meta">
+            <span>2014</span>
+            <span class="badge">Adventure, Sci-Fi</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Dark Knight -->
+      <article class="movie-card">
+        <img src="assets/img/dark-knight.jpeg" class="movie-poster" alt="The Dark Knight">
+        <div class="movie-body">
+          <h3 class="movie-title">The Dark Knight</h3>
+          <div class="movie-meta">
+            <span>2008</span>
+            <span class="badge">Action, Thriller</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Joker -->
+      <article class="movie-card">
+        <img src="assets/img/joker.jpeg" class="movie-poster" alt="Joker">
+        <div class="movie-body">
+          <h3 class="movie-title">Joker</h3>
+          <div class="movie-meta">
+            <span>2019</span>
+            <span class="badge">Drama</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Avengers: Endgame -->
+      <article class="movie-card">
+        <img src="assets/img/endgame.jpeg" class="movie-poster" alt="Avengers: Endgame">
+        <div class="movie-body">
+          <h3 class="movie-title">Avengers: Endgame</h3>
+          <div class="movie-meta">
+            <span>2019</span>
+            <span class="badge">Action, Adventure</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- IT -->
+      <article class="movie-card">
+        <img src="assets/img/it.jpeg" class="movie-poster" alt="IT">
+        <div class="movie-body">
+          <h3 class="movie-title">IT</h3>
+          <div class="movie-meta">
+            <span>2017</span>
+            <span class="badge">Horror, Thriller</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Titanic -->
+      <article class="movie-card">
+        <img src="assets/img/titanic.jpeg" class="movie-poster" alt="Titanic">
+        <div class="movie-body">
+          <h3 class="movie-title">Titanic</h3>
+          <div class="movie-meta">
+            <span>1997</span>
+            <span class="badge">Romance, Drama</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Conjuring -->
+      <article class="movie-card">
+        <img src="assets/img/conjuring.jpeg" class="movie-poster" alt="The Conjuring">
+        <div class="movie-body">
+          <h3 class="movie-title">The Conjuring</h3>
+          <div class="movie-meta">
+            <span>2013</span>
+            <span class="badge">Horror, Thriller</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Avatar -->
+      <article class="movie-card">
+        <img src="assets/img/avatar.jpeg" class="movie-poster" alt="Avatar">
+        <div class="movie-body">
+          <h3 class="movie-title">Avatar</h3>
+          <div class="movie-meta">
+            <span>2009</span>
+            <span class="badge">Adventure, Sci-Fi</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Matrix -->
+      <article class="movie-card">
+        <img src="assets/img/matrix.jpeg" class="movie-poster" alt="The Matrix">
+        <div class="movie-body">
+          <h3 class="movie-title">The Matrix</h3>
+          <div class="movie-meta">
+            <span>1999</span>
+            <span class="badge">Sci-Fi, Thriller</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 CineConnect.
+  </footer>
+
+</div>
+</body>
+</html>
